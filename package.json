@@ -1,0 +1,21 @@
+{
+  "name": "asma",
+  "version": "1.0.0",
+  "scripts": {
+    "start": "serve . -p 3000",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "lint": "eslint js/",
+    "format": "prettier --write .**"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "eslint": "^9.39.4",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-prettier": "^5.5.5",
+    "prettier": "^3.8.3",
+    "serve": "^14.2.4"
+  }
+}

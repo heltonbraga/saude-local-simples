@@ -1,0 +1,1043 @@
+:root {
+    /* Configurações Padrão (Light Mode por padrão) */
+    --color-background: #F9F6EE;
+    --color-primary: #263a9e; /* Azul principal */
+    --color-secondary: #2d8521; /* Verde secundário */
+    --color-text: #333;
+    --color-card-bg: white;
+}
+
+body.dark-mode {
+    --color-background: #042a4a;
+    --color-primary: #a95c76; /* Rosa/Vermelho principal */
+    --color-secondary: #74824a; /* Verde suave */
+    --color-text: #e0e0e0;
+    --color-card-bg: #1a3c5c;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* --- Ajustes no Header e Controles --- */
+header {
+    background-color: var(--color-primary); /* Cor principal definida no tema */
+    color: white;
+    padding: 20px 15px;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15); /* Sombra mais visível */
+    display: flex; /* <--- MUDANÇA CHAVE 1 */
+    align-items: center; /* Alinha verticalmente */
+    justify-content: space-between; /* Distribui espaço entre título e controles */
+    flex-wrap: wrap; /* Permite que os itens quebrem a linha se necessário */
+}
+
+h1 {
+    margin: 0 0 0 0;
+    font-size: 1.8em;
+    flex-grow: 1; /* Permite que o título ocupe o espaço restante */
+    margin-right: 20px; /* Espaço entre título e controles */
+}
+
+.controls-group {
+    display: flex;
+    align-items: center;
+    gap: 10px; /* Espaçamento entre os botões */
+}
+
+/* Estilo específico para o botão de tema */
+#theme-toggle-btn {
+    background-color: transparent; 
+    color: white;
+    margin-right: 10px;
+    padding: 8px 12px;
+    font-size: 1.2em;
+    width: auto;
+    margin-bottom: 0;
+    border: 1px solid white;
+}
+
+/* Ajuste geral para botões que não são de controle de tema */
+
+main {
+    padding: 15px;
+    max-width: 100%; /* Ocupar a largura do celular */
+    margin: 0 auto;
+}
+
+/* Estilização dos Cards/Containers */
+.card {
+    background-color: var(--color-card-bg);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+}
+
+#container-dados {
+    background-color: var(--color-card-bg);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+}
+
+h2 {
+    color: var(--color-primary); 
+    border-bottom: 2px solid rgba(46, 133, 33, 0.3); /* Usa secundária como sublinha */
+    padding-bottom: 10px;
+    margin-top: 0;
+}
+
+/* Botões */
+button {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 10px;
+    transition: background-color 0.2s, transform 0.1s;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+#btn-testar-conexao, #btn-salvar-item {
+    background-color: var(--color-secondary); 
+    color: white;
+    margin-bottom: 10px;
+}
+
+#btn-testar-conexao:hover, #btn-salvar-item:hover {
+    background-color: var(--color-primary); /* Muda para primary ao passar o mouse */
+    transform: translateY(-1px);
+}
+
+/* Status de Rede */
+#status {
+    margin-top: 20px;
+    padding: 10px;
+    border-radius: 6px;
+    text-align: center;
+    font-weight: bold;
+    border: 1px solid var(--color-text);
+}
+
+.offline-active {
+    background-color: #ffc107; /* Amarelo universal para alerta */
+    color: #333;
+}
+.online-active {
+    background-color: #28a745; /* Verde forte quando online */
+    color: white;
+}
+
+#card-navigation {
+    margin-bottom: 30px;
+    padding: 10px 0;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); /* Ajuste de min-width para melhor visual em mobile */
+    gap: 15px;
+    padding: 0 10px;
+}
+
+.nav-card {
+    cursor: pointer;
+    border: 2px solid var(--color-secondary);
+    transition: all 0.3s ease;
+    text-align: center;
+    padding: 15px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background-color: var(--color-card-bg);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+}
+
+.nav-card-icon {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.nav-card h3 {
+    font-size: 1rem;
+    margin: 0;
+    color: var(--color-primary);
+}
+
+.nav-card p {
+    font-size: 0.85rem;
+    color: var(--color-text);
+    margin: 0;
+}
+
+/* Efeito hover */
+.nav-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    border-color: var(--color-primary); /* Destaca com a cor primária ao passar o mouse */
+}
+
+/* Media Query para melhor adaptabilidade */
+@media (min-width: 500px) {
+    .card-grid {
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    }
+}
+
+/* =============================================================
+   NAVEGAÇÃO / BACK BUTTON
+   ============================================================= */
+
+.btn-back {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 1.4em;
+    width: auto;
+    margin: 0 10px 0 0;
+    padding: 4px 8px;
+    cursor: pointer;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.btn-back:hover {
+    opacity: 0.8;
+    transform: none;
+}
+
+/* =============================================================
+   VIEW HEADER (título + botão inline)
+   ============================================================= */
+
+.view-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.view-header h2 {
+    margin: 0;
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+/* =============================================================
+   SEARCH INPUT
+   ============================================================= */
+
+.search-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 14px;
+    border: 1px solid var(--color-secondary);
+    border-radius: 6px;
+    font-size: 1rem;
+    background-color: var(--color-card-bg);
+    color: var(--color-text);
+    margin-bottom: 16px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.search-input:focus {
+    border-color: var(--color-primary);
+}
+
+/* =============================================================
+   LISTA DE REMÉDIOS
+   ============================================================= */
+
+.item-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.remedio-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background-color: var(--color-card-bg);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+
+.remedio-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0; /* allows text truncation */
+}
+
+.remedio-nome {
+    font-weight: bold;
+    font-size: 1rem;
+    color: var(--color-text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.remedio-dosagem {
+    font-size: 0.82rem;
+    color: var(--color-secondary);
+}
+
+.remedio-acoes {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+/* =============================================================
+   BOTÕES INLINE (pequenos)
+   ============================================================= */
+
+.btn-inline {
+    width: auto;
+    margin: 0;
+    padding: 8px 14px;
+    font-size: 0.9rem;
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color: white;
+}
+
+.btn-primary:hover {
+    filter: brightness(1.15);
+    transform: translateY(-1px);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--color-primary);
+    border: 1px solid var(--color-primary);
+}
+
+.btn-secondary:hover {
+    background-color: var(--color-primary);
+    color: white;
+    transform: translateY(-1px);
+}
+
+.btn-secondary-sm {
+    width: auto;
+    margin: 0;
+    padding: 6px 12px;
+    font-size: 0.82rem;
+    background-color: transparent;
+    color: var(--color-primary);
+    border: 1px solid var(--color-primary);
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.2s, color 0.2s, transform 0.1s;
+}
+
+.btn-secondary-sm:hover {
+    background-color: var(--color-primary);
+    color: white;
+    transform: translateY(-1px);
+}
+
+.btn-success-sm {
+    width: auto;
+    margin: 0;
+    padding: 6px 12px;
+    font-size: 0.82rem;
+    background-color: var(--color-secondary);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn-success-sm:hover {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+}
+
+.btn-success-sm:disabled {
+    opacity: 0.6;
+    cursor: default;
+    transform: none;
+}
+
+/* =============================================================
+   EMPTY STATE
+   ============================================================= */
+
+.empty-msg {
+    text-align: center;
+    color: var(--color-text);
+    opacity: 0.6;
+    padding: 24px 0;
+}
+
+/* =============================================================
+   MODAIS
+   ============================================================= */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 16px;
+    box-sizing: border-box;
+}
+
+.modal-overlay[hidden] {
+    display: none;
+}
+
+.modal-box {
+    background-color: var(--color-card-bg);
+    color: var(--color-text);
+    border-radius: 12px;
+    padding: 24px;
+    width: 100%;
+    max-width: 420px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+}
+
+.modal-box h3 {
+    margin: 0 0 16px;
+    color: var(--color-primary);
+    font-size: 1.2rem;
+}
+
+.modal-box label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: bold;
+    margin: 12px 0 4px;
+    color: var(--color-text);
+}
+
+.modal-box input[type="text"],
+.modal-box select,
+.modal-box textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 9px 12px;
+    border: 1px solid var(--color-secondary);
+    border-radius: 6px;
+    font-size: 0.95rem;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    outline: none;
+    transition: border-color 0.2s;
+    font-family: inherit;
+}
+
+.modal-box input[type="text"]:focus,
+.modal-box select:focus,
+.modal-box textarea:focus {
+    border-color: var(--color-primary);
+}
+
+.field-hint {
+    font-weight: normal;
+    font-size: 0.78rem;
+    opacity: 0.65;
+    margin-left: 4px;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    justify-content: flex-end;
+}
+
+.modal-actions button {
+    width: auto;
+    margin: 0;
+    padding: 9px 18px;
+    font-size: 0.9rem;
+}
+
+/* =============================================================
+   DETAIL LIST (dl/dt/dd)
+   ============================================================= */
+
+.detail-list {
+    margin: 0;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 6px 16px;
+}
+
+.detail-list dt {
+    font-weight: bold;
+    font-size: 0.85rem;
+    color: var(--color-primary);
+    white-space: nowrap;
+}
+
+.detail-list dd {
+    margin: 0;
+    font-size: 0.95rem;
+    word-break: break-word;
+}
+
+/* =============================================================
+   MEDIÇÕES
+   ============================================================= */
+
+.medicao-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.medicao-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background-color: var(--color-card-bg);
+    border-radius: 8px;
+    padding: 14px 16px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+
+.medicao-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    min-width: 0;
+}
+
+.medicao-label {
+    font-weight: bold;
+    font-size: 0.95rem;
+    color: var(--color-text);
+    min-width: 0;
+}
+
+.btn-editar-tipo {
+    flex-shrink: 0;
+    font-size: 0.85rem;
+    padding: 4px 8px;
+    opacity: 0.6;
+    transition: opacity 0.15s;
+}
+
+.btn-editar-tipo:hover {
+    opacity: 1;
+    transform: none;
+}
+
+.medicao-entrada {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.medicao-input {
+    width: 80px;
+    padding: 7px 10px;
+    border: 1px solid var(--color-secondary);
+    border-radius: 6px;
+    font-size: 0.95rem;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    text-align: right;
+    outline: none;
+    transition: border-color 0.2s;
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+.medicao-input:focus {
+    border-color: var(--color-primary);
+}
+
+.medicao-input.input-error {
+    border-color: #e53935;
+    animation: shake 0.3s ease;
+}
+
+.medicao-unidade {
+    font-size: 0.8rem;
+    color: var(--color-text);
+    opacity: 0.6;
+    white-space: nowrap;
+}
+
+/* Botão "+" de registrar — quadrado compacto */
+.btn-registrar-medicao {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    margin: 0;
+    font-size: 1.2rem;
+    line-height: 1;
+    background-color: var(--color-secondary);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    flex-shrink: 0;
+    transition: filter 0.2s, transform 0.1s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-registrar-medicao:hover {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+}
+
+.btn-registrar-medicao:disabled {
+    opacity: 0.6;
+    cursor: default;
+    transform: none;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25%       { transform: translateX(-4px); }
+    75%       { transform: translateX(4px); }
+}
+
+/* =============================================================
+   ZONAS DE REFERÊNCIA — formulário
+   ============================================================= */
+
+.zonas-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 16px;
+    margin-bottom: 2px;
+}
+
+.zonas-title {
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: var(--color-text);
+}
+
+.zonas-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.zona-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.zona-cor {
+    flex: 0 0 auto;
+    padding: 6px 8px;
+    border: 1px solid var(--color-secondary);
+    border-radius: 6px;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-size: 0.85rem;
+    font-family: inherit;
+    outline: none;
+}
+
+.zona-min,
+.zona-max {
+    width: 72px;
+    padding: 6px 8px;
+    border: 1px solid var(--color-secondary);
+    border-radius: 6px;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-size: 0.9rem;
+    font-family: inherit;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.zona-min:focus,
+.zona-max:focus {
+    border-color: var(--color-primary);
+}
+
+.zona-sep {
+    font-weight: bold;
+    color: var(--color-text);
+    opacity: 0.5;
+}
+
+.btn-remover-zona {
+    width: auto;
+    margin: 0;
+    padding: 4px 8px;
+    font-size: 0.8rem;
+    background: transparent;
+    border: 1px solid #e53935;
+    color: #e53935;
+    border-radius: 6px;
+    cursor: pointer;
+    line-height: 1;
+    transition: background-color 0.15s, color 0.15s;
+}
+
+.btn-remover-zona:hover {
+    background-color: #e53935;
+    color: white;
+    transform: none;
+}
+
+/* =============================================================
+   FLASH DE ZONA
+   ============================================================= */
+
+.zona-flash {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    pointer-events: none;
+    opacity: 0;
+    /* invisible by default — no display:none so animation always works */
+}
+
+.zona-flash--green.zona-flash--visible {
+    background-color: rgba(46, 125, 50, 0.45);
+    animation: zona-pulse 1.5s ease forwards;
+}
+
+.zona-flash--yellow.zona-flash--visible {
+    background-color: rgba(249, 168, 37, 0.45);
+    animation: zona-pulse 1.5s ease forwards;
+}
+
+.zona-flash--red.zona-flash--visible {
+    background-color: rgba(198, 40, 40, 0.45);
+    animation: zona-pulse 1.5s ease forwards;
+}
+
+@keyframes zona-pulse {
+    0%   { opacity: 0; }
+    20%  { opacity: 1; }
+    70%  { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+/* =============================================================
+   CALENDÁRIO
+   ============================================================= */
+
+/* Header: ‹ Mês Ano › */
+.cal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.cal-titulo {
+    margin: 0;
+    font-size: 1.1rem;
+    color: var(--color-primary);
+    border: none;
+    padding: 0;
+    text-align: center;
+    flex: 1;
+}
+
+.cal-nav-btn {
+    background: transparent;
+    border: none;
+    font-size: 2rem;
+    line-height: 1;
+    color: var(--color-primary);
+    cursor: pointer;
+    width: auto;
+    margin: 0;
+    padding: 0 8px;
+    transition: opacity 0.15s;
+}
+
+.cal-nav-btn:hover {
+    opacity: 0.7;
+    transform: none;
+}
+
+/* Cabeçalho dos dias da semana */
+.cal-grid-header {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    margin-bottom: 4px;
+}
+
+.cal-dow {
+    text-align: center;
+    font-size: 0.72rem;
+    font-weight: bold;
+    color: var(--color-text);
+    opacity: 0.5;
+    padding: 4px 0;
+}
+
+/* Grade de dias */
+.cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 3px;
+}
+
+.cal-cell {
+    min-height: 52px;
+    background-color: var(--color-card-bg);
+    border-radius: 6px;
+    padding: 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    transition: background-color 0.15s;
+    position: relative;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+}
+
+.cal-cell:hover {
+    background-color: var(--color-primary);
+    color: white;
+}
+
+.cal-cell:hover .cal-dia-num {
+    color: white;
+}
+
+.cal-cell--vazio {
+    background: transparent;
+    box-shadow: none;
+    cursor: default;
+    pointer-events: none;
+}
+
+.cal-cell--hoje {
+    border: 2px solid var(--color-primary);
+}
+
+.cal-cell--hoje .cal-dia-num {
+    color: var(--color-primary);
+    font-weight: bold;
+}
+
+.cal-dia-num {
+    font-size: 0.85rem;
+    color: var(--color-text);
+    line-height: 1.4;
+}
+
+/* Pontos indicadores de eventos */
+.cal-dots {
+    display: flex;
+    gap: 3px;
+    margin-top: auto;
+    padding-bottom: 3px;
+}
+
+.cal-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.cal-dot--remedio { background-color: #1976d2; }
+.cal-dot--medicao { background-color: #388e3c; }
+
+/* Painel de detalhes do dia */
+.cal-painel {
+    margin-top: 12px;
+    background-color: var(--color-card-bg);
+    border-radius: 10px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+    overflow: hidden;
+}
+
+.cal-painel[hidden] {
+    display: none;
+}
+
+.cal-painel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background-color: var(--color-primary);
+    color: white;
+}
+
+.cal-painel-titulo {
+    font-weight: bold;
+    font-size: 0.95rem;
+}
+
+.cal-painel-fechar {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+    width: auto;
+    margin: 0;
+    padding: 0 4px;
+    line-height: 1;
+    opacity: 0.8;
+}
+
+.cal-painel-fechar:hover {
+    opacity: 1;
+    transform: none;
+}
+
+.cal-painel-lista {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.cal-evento {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 16px;
+    border-bottom: 1px solid rgba(128,128,128,0.1);
+}
+
+.cal-evento:last-child {
+    border-bottom: none;
+}
+
+.cal-evento-hora {
+    font-size: 0.78rem;
+    color: var(--color-text);
+    opacity: 0.55;
+    white-space: nowrap;
+    padding-top: 2px;
+    min-width: 36px;
+}
+
+.cal-evento-icone {
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.cal-evento-texto {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    font-size: 0.9rem;
+    color: var(--color-text);
+}
+
+.cal-evento-detalhe {
+    font-size: 0.8rem;
+    opacity: 0.65;
+}
+
+/* Detalhe de medição com borda de zona no calendário */
+.cal-zona-detalhe {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 4px;
+    border-width: 2px;
+    border-style: solid;
+    font-weight: bold;
+}
+
+.cal-zona-detalhe--green  { border-color: #388e3c; color: #388e3c; }
+.cal-zona-detalhe--yellow { border-color: #f9a825; color: #b07d00; }
+.cal-zona-detalhe--red    { border-color: #c62828; color: #c62828; }
+
+/* =============================================================
+   CALENDÁRIO — entrada clicável no painel
+   ============================================================= */
+
+.cal-evento--clicavel {
+    cursor: pointer;
+    transition: background-color 0.15s;
+}
+
+.cal-evento--clicavel:hover {
+    background-color: rgba(128,128,128,0.08);
+}
+
+.cal-evento-seta {
+    margin-left: auto;
+    font-size: 1.1rem;
+    color: var(--color-primary);
+    opacity: 0.5;
+    flex-shrink: 0;
+}
+
+/* =============================================================
+   ACOMPANHAMENTO
+   ============================================================= */
+
+.acomp-header {
+    margin-bottom: 12px;
+}
+
+.acomp-titulo {
+    margin: 0;
+    font-size: 1.1rem;
+    color: var(--color-primary);
+    border: none;
+    padding: 0;
+}
+
+.acomp-canvas-wrap {
+    width: 100%;
+    background-color: var(--color-card-bg);
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    overflow: hidden;
+    padding: 8px;
+    box-sizing: border-box;
+}
+
+.acomp-canvas {
+    display: block;
+    width: 100%;
+    border-radius: 6px;
+}

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saúde Local Simples</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <header>
+        <button id="btn-back" class="btn-back" aria-label="Voltar" hidden>&#8592;</button>
+        <h1 id="main-title">Saúde Local Simples</h1>
+        <div class="controls-group">
+            <button id="theme-toggle-btn" aria-label="Alternar Tema">☀️/🌙</button>
+        </div>
+    </header>
+
+    <main>
+        <!-- ── HOME ── -->
+        <section id="view-home">
+            <section id="card-navigation" class="card-grid">
+                <div class="card nav-card" data-view="view-remedios" data-icon="remedios">
+                    <img class="nav-card-icon" src="assets/light/remedios.png" alt="" aria-hidden="true" />
+                    <h3>Remédios</h3>
+                </div>
+                <div class="card nav-card" data-view="view-medicoes" data-icon="medicoes">
+                    <img class="nav-card-icon" src="assets/light/medicoes.png" alt="" aria-hidden="true" />
+                    <h3>Medições</h3>
+                </div>
+                <div class="card nav-card" data-view="" data-icon="exames">
+                    <img class="nav-card-icon" src="assets/light/exames.png" alt="" aria-hidden="true" />
+                    <h3>Exames</h3>
+                </div>
+                <div class="card nav-card" data-view="" data-icon="medicos">
+                    <img class="nav-card-icon" src="assets/light/medicos.png" alt="" aria-hidden="true" />
+                    <h3>Médicos</h3>
+                </div>
+                <div class="card nav-card" data-view="view-calendario" data-icon="calendario">
+                    <img class="nav-card-icon" src="assets/light/calendario.png" alt="" aria-hidden="true" />
+                    <h3>Calendário</h3>
+                </div>
+                <div class="card nav-card" data-view="" data-icon="arquivo">
+                    <img class="nav-card-icon" src="assets/light/arquivo.png" alt="" aria-hidden="true" />
+                    <h3>Arquivo</h3>
+                </div>
+            </section>
+        </section>
+
+        <!-- ── REMÉDIOS — conteúdo injetado por js/remedios.js ── -->
+        <section id="view-remedios" hidden></section>
+
+        <!-- ── MEDIÇÕES — conteúdo injetado por js/medicoes.js ── -->
+        <section id="view-medicoes" hidden></section>
+
+        <!-- ── CALENDÁRIO — conteúdo injetado por js/calendario.js ── -->
+        <section id="view-calendario" hidden></section>
+
+        <!-- ── ACOMPANHAMENTO — conteúdo injetado por js/acompanhamento.js ── -->
+        <section id="view-acompanhamento" hidden></section>
+
+        <!-- Adicione novas views aqui conforme forem criadas -->
+    </main>
+
+    <!-- Overlay de flash de zona — fora do main para não ser afetado pelo hidden das views -->
+    <div id="zona-flash" class="zona-flash" aria-hidden="true"></div>
+
+    <footer>
+        <p>&copy; 2024 App Client-Side</p>
+    </footer>
+
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/service-worker.js')
+                    .then(r => console.log('Service Worker registrado:', r.scope))
+                    .catch(e => console.error('Falha no registro do Service Worker:', e))
+            })
+        }
+    </script>
+
+    <!-- type="module" habilita import/export entre os arquivos JS -->
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
