@@ -1041,3 +1041,333 @@ button {
     width: 100%;
     border-radius: 6px;
 }
+
+/* =============================================================
+   MÉDICOS
+   ============================================================= */
+
+.medico-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.medico-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background-color: var(--color-card-bg);
+    border-radius: 8px;
+    padding: 12px 16px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+
+.medico-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    min-width: 0;
+}
+
+.medico-texto {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.medico-nome {
+    font-weight: bold;
+    font-size: 0.95rem;
+    color: var(--color-text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.medico-especialidade {
+    font-size: 0.8rem;
+    color: var(--color-secondary);
+}
+
+.btn-editar-medico {
+    flex-shrink: 0;
+    font-size: 0.85rem;
+    padding: 4px 8px;
+    opacity: 0.6;
+    transition: opacity 0.15s;
+}
+
+.btn-editar-medico:hover {
+    opacity: 1;
+    transform: none;
+}
+
+.btn-agendar {
+    flex-shrink: 0;
+}
+
+/* Dot de consulta no calendário */
+.cal-dot--consulta { background-color: #7b1fa2; }
+
+/* datetime-local input no modal */
+.modal-box input[type="datetime-local"] {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 9px 12px;
+    border: 1px solid var(--color-secondary);
+    border-radius: 6px;
+    font-size: 0.95rem;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    outline: none;
+    transition: border-color 0.2s;
+    font-family: inherit;
+}
+
+.modal-box input[type="datetime-local"]:focus {
+    border-color: var(--color-primary);
+}
+
+/* =============================================================
+   EXAMES
+   ============================================================= */
+
+.exame-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.exame-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background-color: var(--color-card-bg);
+    border-radius: 8px;
+    padding: 12px 16px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+
+.exame-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 0;
+}
+
+.exame-icone {
+    font-size: 1.4rem;
+    flex-shrink: 0;
+}
+
+.exame-texto {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.exame-nome {
+    font-weight: bold;
+    font-size: 0.95rem;
+    color: var(--color-text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.exame-meta {
+    font-size: 0.78rem;
+    color: var(--color-text);
+    opacity: 0.55;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.exame-acoes {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+/* File input estilizado */
+.file-input-wrap {
+    margin-top: 4px;
+}
+
+.file-input-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    overflow: hidden;
+    clip: rect(0,0,0,0);
+    white-space: nowrap;
+}
+
+.file-input-label {
+    display: inline-block;
+    padding: 9px 14px;
+    border: 1px dashed var(--color-secondary);
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: var(--color-primary);
+    background-color: var(--color-background);
+    transition: border-color 0.2s, background-color 0.2s;
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.file-input-label:hover {
+    border-color: var(--color-primary);
+    background-color: var(--color-card-bg);
+}
+
+/* Botão de excluir */
+.btn-danger-sm {
+    width: auto;
+    margin: 0;
+    padding: 6px 10px;
+    font-size: 0.82rem;
+    background-color: transparent;
+    color: #c62828;
+    border: 1px solid #c62828;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.15s, color 0.15s;
+}
+
+.btn-danger-sm:hover {
+    background-color: #c62828;
+    color: white;
+    transform: none;
+}
+
+/* =============================================================
+   VIEWER DE EXAMES
+   ============================================================= */
+
+.viewer-box {
+    max-width: 90vw;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    overflow: hidden;
+}
+
+.viewer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    background-color: var(--color-primary);
+    color: white;
+    flex-shrink: 0;
+}
+
+.viewer-titulo {
+    font-weight: bold;
+    font-size: 0.95rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.viewer-content {
+    flex: 1;
+    overflow: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    background-color: var(--color-background);
+}
+
+.viewer-img {
+    max-width: 100%;
+    max-height: 75vh;
+    object-fit: contain;
+    border-radius: 4px;
+}
+
+.viewer-pdf {
+    width: 100%;
+    height: 75vh;
+    border: none;
+    border-radius: 4px;
+}
+
+/* =============================================================
+   ARQUIVO (Export / Import)
+   ============================================================= */
+
+.arquivo-section {
+    margin-bottom: 20px;
+}
+
+.arquivo-section-title {
+    margin: 0 0 8px;
+    font-size: 1rem;
+    color: var(--color-primary);
+}
+
+.arquivo-desc {
+    font-size: 0.9rem;
+    color: var(--color-text);
+    margin: 0 0 14px;
+    line-height: 1.5;
+}
+
+.arquivo-status {
+    margin-top: 10px;
+    font-size: 0.88rem;
+    padding: 8px 12px;
+    border-radius: 6px;
+}
+
+.arquivo-status--info {
+    background-color: rgba(38, 58, 158, 0.1);
+    color: var(--color-primary);
+}
+
+.arquivo-status--ok {
+    background-color: rgba(46, 133, 33, 0.12);
+    color: var(--color-secondary);
+}
+
+.arquivo-status--erro {
+    background-color: rgba(198, 40, 40, 0.1);
+    color: #c62828;
+}
+
+/* File System Access API support badge */
+.arquivo-fsa-badge {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.88rem;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    border-left: 3px solid var(--color-secondary);
+    line-height: 1.5;
+}
+
+.arquivo-fsa-badge--fallback {
+    border-left-color: var(--color-primary);
+    opacity: 0.8;
+}
+
+.fsa-icon {
+    flex-shrink: 0;
+    font-size: 1rem;
+}

@@ -45,4 +45,7 @@ function applyTheme(theme) {
 	})
 
 	localStorage.setItem(STORAGE_KEY, theme)
+
+	// Notifica módulos que precisam redesenhar com o novo tema
+	window.dispatchEvent(new CustomEvent('themechange', { detail: { theme } }))
 }

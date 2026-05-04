@@ -9,6 +9,9 @@
 import { onEnterRemedios }   from './remedios.js'
 import { onEnterMedicoes }   from './medicoes.js'
 import { onEnterCalendario } from './calendario.js'
+import { onEnterMedicos }    from './medicos.js'
+import { onEnterExames }     from './exames.js'
+import { onEnterArquivo }    from './arquivo.js'
 import { onEnterAcompanhamento } from './acompanhamento.js'
 
 /** Mapa de callbacks executados ao entrar em cada view. */
@@ -16,6 +19,9 @@ const ON_ENTER = {
 	'view-remedios':        onEnterRemedios,
 	'view-medicoes':        onEnterMedicoes,
 	'view-calendario':      onEnterCalendario,
+	'view-medicos':         onEnterMedicos,
+	'view-exames':          onEnterExames,
+	'view-arquivo':         onEnterArquivo,
 	// view-acompanhamento é tratada separadamente via navigateToAcompanhamento
 }
 

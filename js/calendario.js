@@ -10,7 +10,7 @@
 //    medicoes   — medições registradas       (campo: registradoEm)
 // =============================================================
 
-import { getAllRegistros, getAllMedicoes, getAllTiposMedicao } from './db.js'
+import { getAllRegistros, getAllMedicoes, getAllTiposMedicao, getAllConsultas } from './db.js'
 import { navigateToAcompanhamento } from './nav.js'
 
 // -------------------------------------------------------------
@@ -101,10 +101,11 @@ function _bindListeners() {
 async function _carregarEventos() {
 	_eventos = {}
 
-	const [registros, medicoes, tiposMedicao] = await Promise.all([
+	const [registros, medicoes, tiposMedicao, consultas] = await Promise.all([
 		getAllRegistros(),
 		getAllMedicoes(),
 		getAllTiposMedicao(),
+		getAllConsultas(),
 	])
 
 	// Mapa tipo_id → referencias[] para lookup rápido
@@ -153,6 +154,23 @@ async function _carregarEventos() {
 			unidade:     m.unidade,
 			referencias: refs,
 			fonte:       'medicao',
+		})
+	})
+
+	consultas.forEach((c) => {
+		const chave = _isoParaChave(c.dataHora)
+		if (!chave) return
+		_adicionarEvento(chave, {
+			tipo:        'consulta',
+			icone:       '🩺',
+			descricao:   c.nomeMedico,
+			detalhe:     c.especialidade || '',
+			hora:        _isoParaHora(c.dataHora),
+			zonaCor:     null,
+			tipoId:      null,
+			unidade:     '',
+			referencias: [],
+			fonte:       'consulta',
 		})
 	})
 }
@@ -281,11 +299,15 @@ function _abrirPainel(dia, _chaveIgnorada, eventos) {
 				fonte:       ev.fonte,
 			})
 
-			li.addEventListener('click', handler)
-			li.addEventListener('keydown', (e) => {
-				if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handler() }
-			})
-
+			if (ev.fonte !== 'consulta') {
+				li.addEventListener('click', handler)
+				li.addEventListener('keydown', (e) => {
+					if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handler() }
+				})
+			} else {
+				li.classList.remove('cal-evento--clicavel')
+				li.querySelector('.cal-evento-seta')?.remove()
+			}
 			lista.appendChild(li)
 		})
 	}

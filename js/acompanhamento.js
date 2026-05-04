@@ -62,8 +62,14 @@ function _shellTemplate() {
 function _bindListeners() {
 	// Redesenha ao redimensionar a janela
 	window.addEventListener('resize', () => {
-		if (document.getElementById('view-acompanhamento') &&
-		    !document.getElementById('view-acompanhamento').hidden) {
+		if (!document.getElementById('view-acompanhamento')?.hidden) {
+			_renderGrafico()
+		}
+	})
+
+	// Redesenha ao trocar o tema
+	window.addEventListener('themechange', () => {
+		if (!document.getElementById('view-acompanhamento')?.hidden) {
 			_renderGrafico()
 		}
 	})

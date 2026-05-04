@@ -28,11 +28,11 @@
                     <img class="nav-card-icon" src="assets/light/medicoes.png" alt="" aria-hidden="true" />
                     <h3>Medições</h3>
                 </div>
-                <div class="card nav-card" data-view="" data-icon="exames">
+                <div class="card nav-card" data-view="view-exames" data-icon="exames">
                     <img class="nav-card-icon" src="assets/light/exames.png" alt="" aria-hidden="true" />
                     <h3>Exames</h3>
                 </div>
-                <div class="card nav-card" data-view="" data-icon="medicos">
+                <div class="card nav-card" data-view="view-medicos" data-icon="medicos">
                     <img class="nav-card-icon" src="assets/light/medicos.png" alt="" aria-hidden="true" />
                     <h3>Médicos</h3>
                 </div>
@@ -40,7 +40,7 @@
                     <img class="nav-card-icon" src="assets/light/calendario.png" alt="" aria-hidden="true" />
                     <h3>Calendário</h3>
                 </div>
-                <div class="card nav-card" data-view="" data-icon="arquivo">
+                <div class="card nav-card" data-view="view-arquivo" data-icon="arquivo">
                     <img class="nav-card-icon" src="assets/light/arquivo.png" alt="" aria-hidden="true" />
                     <h3>Arquivo</h3>
                 </div>
@@ -59,6 +59,15 @@
         <!-- ── ACOMPANHAMENTO — conteúdo injetado por js/acompanhamento.js ── -->
         <section id="view-acompanhamento" hidden></section>
 
+        <!-- ── MÉDICOS — conteúdo injetado por js/medicos.js ── -->
+        <section id="view-medicos" hidden></section>
+
+        <!-- ── EXAMES — conteúdo injetado por js/exames.js ── -->
+        <section id="view-exames" hidden></section>
+
+        <!-- ── ARQUIVO — conteúdo injetado por js/arquivo.js ── -->
+        <section id="view-arquivo" hidden></section>
+
         <!-- Adicione novas views aqui conforme forem criadas -->
     </main>
 
@@ -66,7 +75,7 @@
     <div id="zona-flash" class="zona-flash" aria-hidden="true"></div>
 
     <footer>
-        <p>&copy; 2024 App Client-Side</p>
+        <p>PWA para registros relacionados à saúde, seus dados ficam exclusivamente no seu dispositivo e você é o único responsável pela manutenção e preservação desses dados.</p>
     </footer>
 
     <script>

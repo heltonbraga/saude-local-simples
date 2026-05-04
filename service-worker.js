@@ -1,4 +1,4 @@
-const CACHE_NAME = 'app-cache-v10'
+const CACHE_NAME = 'app-cache-v13'
 // Lista de todos os ativos estáticos que DEVEM ser baixados no primeiro acesso
 const FILES_TO_CACHE = [
     '/',
@@ -12,6 +12,10 @@ const FILES_TO_CACHE = [
     'js/medicoes.js',
     'js/calendario.js',
     'js/acompanhamento.js',
+    'js/medicos.js',
+    'js/exames.js',
+    'js/arquivo.js',
+    'js/vendor/fflate.mjs',
     'js/notificacoes.js',
     'js/utils.js',
     'manifest.json',
