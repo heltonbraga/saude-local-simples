@@ -1371,3 +1371,20 @@ button {
     flex-shrink: 0;
     font-size: 1rem;
 }
+
+/* Edit button inside calendar day panel entries */
+.cal-btn-edit {
+    flex-shrink: 0;
+    margin-left: auto;
+    font-size: 0.82rem;
+    padding: 4px 8px;
+    opacity: 0.55;
+    transition: opacity 0.15s;
+    /* prevent the row click from firing when clicking the button */
+    pointer-events: all;
+}
+
+.cal-btn-edit:hover {
+    opacity: 1;
+    transform: none;
+}

@@ -113,12 +113,30 @@ export const updateRemedio = (remedio) => dbPut(STORE_REMEDIOS, remedio)
 
 export const addRegistro = (registro) => dbAdd(STORE_REGISTROS, registro)
 
+/**
+ * Atualiza apenas o campo de data de um registro de dose.
+ */
+export async function updateRegistroData(id, novaDataIso) {
+	const record = await dbGet(STORE_REGISTROS, id)
+	if (!record) return
+	return dbPut(STORE_REGISTROS, { ...record, tomaEm: novaDataIso })
+}
+
 // -------------------------------------------------------------
 //  API — Medições
 // -------------------------------------------------------------
 
 export const addMedicao          = (m)  => dbAdd(STORE_MEDICOES, m)
 export const getMedicoesPorTipo  = (t)  => dbGetByIndex(STORE_MEDICOES, 'tipo', t)
+
+/**
+ * Atualiza apenas o campo de data de uma medição.
+ */
+export async function updateMedicaoData(id, novaDataIso) {
+	const record = await dbGet(STORE_MEDICOES, id)
+	if (!record) return
+	return dbPut(STORE_MEDICOES, { ...record, registradoEm: novaDataIso })
+}
 
 // -------------------------------------------------------------
 //  API — Calendário (leitura de todos os registros de qualquer store)
@@ -146,6 +164,15 @@ export const updateMedico    = (m) => dbPut(STORE_MEDICOS, m)
 export const getAllConsultas  = ()  => dbGetAll(STORE_CONSULTAS)
 export const addConsulta      = (c) => dbAdd(STORE_CONSULTAS, c)
 
+/**
+ * Atualiza apenas o campo de data de uma consulta.
+ */
+export async function updateConsultaData(id, novaDataIso) {
+	const record = await dbGet(STORE_CONSULTAS, id)
+	if (!record) return
+	return dbPut(STORE_CONSULTAS, { ...record, dataHora: novaDataIso })
+}
+
 // -------------------------------------------------------------
 //  API — Exames
 // -------------------------------------------------------------
@@ -162,6 +189,15 @@ function dbGetAll(storeName) {
 	return new Promise((resolve, reject) => {
 		const tx = _db.transaction([storeName], 'readonly')
 		const req = tx.objectStore(storeName).getAll()
+		req.onsuccess = (e) => resolve(e.target.result)
+		req.onerror = (e) => reject(e.target.error)
+	})
+}
+
+function dbGet(storeName, id) {
+	return new Promise((resolve, reject) => {
+		const tx = _db.transaction([storeName], 'readonly')
+		const req = tx.objectStore(storeName).get(id)
 		req.onsuccess = (e) => resolve(e.target.result)
 		req.onerror = (e) => reject(e.target.error)
 	})

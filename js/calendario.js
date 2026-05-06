@@ -12,6 +12,7 @@
 
 import { getAllRegistros, getAllMedicoes, getAllTiposMedicao, getAllConsultas } from './db.js'
 import { navigateToAcompanhamento } from './nav.js'
+import { updateRegistroData, updateMedicaoData, updateConsultaData } from './db.js'
 
 // -------------------------------------------------------------
 //  Estado local
@@ -21,6 +22,8 @@ let _initialized  = false
 let _ano          = new Date().getFullYear()
 let _mes          = new Date().getMonth()   // 0-based
 let _eventos      = {}   // { 'YYYY-MM-DD': [ {tipo, descricao, hora} ] }
+let _diaAberto    = null  // { dia, chave } — painel atualmente aberto
+let _eventoEmEdicao = null  // evento sendo editado no modal
 
 const MESES = [
 	'Janeiro','Fevereiro','Março','Abril','Maio','Junho',
@@ -71,6 +74,21 @@ function _shellTemplate() {
       <ul id="cal-painel-lista" class="cal-painel-lista"></ul>
       <p id="cal-painel-vazio" class="empty-msg" hidden>Nenhum registro neste dia.</p>
     </div>
+
+    <!-- Modal: editar data/hora de um registro -->
+    <div id="cal-modal-edit" class="modal-overlay" hidden
+         role="dialog" aria-modal="true" aria-labelledby="cal-edit-titulo">
+      <div class="modal-box">
+        <h3 id="cal-edit-titulo">Editar data e hora</h3>
+        <p id="cal-edit-desc" class="field-hint" style="margin-bottom:12px"></p>
+        <label for="cal-edit-dt">Nova data e hora</label>
+        <input type="datetime-local" id="cal-edit-dt" />
+        <div class="modal-actions">
+          <button type="button" id="cal-edit-cancelar" class="btn-secondary">Cancelar</button>
+          <button type="button" id="cal-edit-salvar"   class="btn-primary">Salvar</button>
+        </div>
+      </div>
+    </div>
   `
 }
 
@@ -92,6 +110,12 @@ function _bindListeners() {
 	})
 
 	document.getElementById('cal-painel-fechar').addEventListener('click', _fecharPainel)
+
+	document.getElementById('cal-edit-cancelar').addEventListener('click', _fecharModalEdit)
+	document.getElementById('cal-modal-edit').addEventListener('click', (e) => {
+		if (e.target === e.currentTarget) _fecharModalEdit()
+	})
+	document.getElementById('cal-edit-salvar').addEventListener('click', _salvarEdicao)
 }
 
 // -------------------------------------------------------------
@@ -127,11 +151,13 @@ async function _carregarEventos() {
 			descricao: r.nome,
 			detalhe:   r.dosagem,
 			hora:      _isoParaHora(r.tomaEm),
-			// contexto para acompanhamento
 			tipoId:      r.nome,
 			unidade:     '',
 			referencias: [],
 			fonte:       'remedio',
+			recordId:    r.id,
+			campoData:   'tomaEm',
+			dataIso:     r.tomaEm,
 		})
 	})
 
@@ -149,11 +175,13 @@ async function _carregarEventos() {
 			detalhe:   `${m.valor} ${m.unidade}`,
 			hora:      _isoParaHora(m.registradoEm),
 			zonaCor,
-			// contexto para acompanhamento
 			tipoId:      String(m.tipo),
 			unidade:     m.unidade,
 			referencias: refs,
 			fonte:       'medicao',
+			recordId:    m.id,
+			campoData:   'registradoEm',
+			dataIso:     m.registradoEm,
 		})
 	})
 
@@ -171,6 +199,9 @@ async function _carregarEventos() {
 			unidade:     '',
 			referencias: [],
 			fonte:       'consulta',
+			recordId:    c.id,
+			campoData:   'dataHora',
+			dataIso:     c.dataHora,
 		})
 	})
 }
@@ -251,7 +282,9 @@ function _renderMes() {
 //  Painel de detalhes do dia
 // -------------------------------------------------------------
 
-function _abrirPainel(dia, _chaveIgnorada, eventos) {
+function _abrirPainel(dia, chave, eventos) {
+	_diaAberto = { dia, chave }
+
 	const painel  = document.getElementById('cal-painel')
 	const titulo  = document.getElementById('cal-painel-titulo')
 	const lista   = document.getElementById('cal-painel-lista')
@@ -265,7 +298,6 @@ function _abrirPainel(dia, _chaveIgnorada, eventos) {
 	} else {
 		vazio.hidden = true
 
-		// Ordena por hora
 		const ordenados = [...eventos].sort((a, b) => a.hora.localeCompare(b.hora))
 
 		ordenados.forEach((ev) => {
@@ -288,8 +320,15 @@ function _abrirPainel(dia, _chaveIgnorada, eventos) {
           <strong>${ev.descricao}</strong>
           ${detalheHtml}
         </span>
+        <button class="cal-btn-edit btn-secondary-sm" aria-label="Editar data de ${ev.descricao}">✎</button>
         <span class="cal-evento-seta">›</span>
       `
+
+			// Edit button — stops propagation so it doesn't trigger the row click
+			li.querySelector('.cal-btn-edit').addEventListener('click', (e) => {
+				e.stopPropagation()
+				_abrirModalEdit(ev)
+			})
 
 			const handler = () => navigateToAcompanhamento({
 				tipo:        ev.tipoId,
@@ -317,6 +356,55 @@ function _abrirPainel(dia, _chaveIgnorada, eventos) {
 
 function _fecharPainel() {
 	document.getElementById('cal-painel').hidden = true
+	_diaAberto = null
+}
+
+// -------------------------------------------------------------
+//  Modal: editar data/hora de um registro
+// -------------------------------------------------------------
+
+function _abrirModalEdit(ev) {
+	_eventoEmEdicao = ev
+
+	// Pré-preenche com a data/hora atual do registro
+	const d   = new Date(ev.dataIso)
+	const pad = (n) => String(n).padStart(2, '0')
+	const local = `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`
+
+	document.getElementById('cal-edit-dt').value   = local
+	document.getElementById('cal-edit-desc').textContent = `${ev.icone} ${ev.descricao}`
+	document.getElementById('cal-modal-edit').hidden = false
+	document.getElementById('cal-edit-dt').focus()
+}
+
+function _fecharModalEdit() {
+	document.getElementById('cal-modal-edit').hidden = true
+	_eventoEmEdicao = null
+}
+
+async function _salvarEdicao() {
+	const ev      = _eventoEmEdicao
+	const dtLocal = document.getElementById('cal-edit-dt').value
+	if (!ev || !dtLocal) return
+
+	const novaDataIso = new Date(dtLocal).toISOString()
+
+	// Persiste no store correto
+	if (ev.fonte === 'remedio')  await updateRegistroData(ev.recordId, novaDataIso)
+	if (ev.fonte === 'medicao')  await updateMedicaoData(ev.recordId, novaDataIso)
+	if (ev.fonte === 'consulta') await updateConsultaData(ev.recordId, novaDataIso)
+
+	_fecharModalEdit()
+
+	// Recarrega eventos e re-abre o painel no mesmo dia
+	await _carregarEventos()
+	_renderMes()
+
+	if (_diaAberto) {
+		const { dia, chave } = _diaAberto
+		const eventos = _eventos[chave] || []
+		_abrirPainel(dia, chave, eventos)
+	}
 }
 
 // -------------------------------------------------------------
